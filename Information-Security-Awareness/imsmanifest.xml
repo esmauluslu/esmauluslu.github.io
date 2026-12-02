@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest identifier="DigiSapienHR_TekBirTik_v1" version="1.0"
+  xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2"
+  xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://www.imsproject.org/xsd/imscp_rootv1p1p2 imscp_rootv1p1p2.xsd http://www.imsglobal.org/xsd/imsmd_rootv1p2p1 imsmd_rootv1p2p1.xsd http://www.adlnet.org/xsd/adlcp_rootv1p2 adlcp_rootv1p2.xsd">
+  <metadata><schema>ADL SCORM</schema><schemaversion>1.2</schemaversion></metadata>
+  <organizations default="ORG-DSHR">
+    <organization identifier="ORG-DSHR">
+      <title>Tek Bir Tık · Bilgi Güvenliği Farkındalığı (DigiSapienHR)</title>
+      <item identifier="ITEM-1" identifierref="RES-1" isvisible="true">
+        <title>Tek Bir Tık · One Single Click</title>
+        <adlcp:masteryscore>80</adlcp:masteryscore>
+      </item>
+    </organization>
+  </organizations>
+  <resources>
+    <resource identifier="RES-1" type="webcontent" adlcp:scormtype="sco" href="index.html">
+      <file href="assets/fonts/nunito-latin-400-normal.woff2"/>
+      <file href="assets/fonts/nunito-latin-600-normal.woff2"/>
+      <file href="assets/fonts/nunito-latin-700-normal.woff2"/>
+      <file href="assets/fonts/nunito-latin-800-normal.woff2"/>
+      <file href="assets/fonts/nunito-latin-ext-400-normal.woff2"/>
+      <file href="assets/fonts/nunito-latin-ext-600-normal.woff2"/>
+      <file href="assets/fonts/nunito-latin-ext-700-normal.woff2"/>
+      <file href="assets/fonts/nunito-latin-ext-800-normal.woff2"/>
+      <file href="assets/fonts/quicksand-latin-500-normal.woff2"/>
+      <file href="assets/fonts/quicksand-latin-600-normal.woff2"/>
+      <file href="assets/fonts/quicksand-latin-700-normal.woff2"/>
+      <file href="assets/fonts/quicksand-latin-ext-500-normal.woff2"/>
+      <file href="assets/fonts/quicksand-latin-ext-600-normal.woff2"/>
+      <file href="assets/fonts/quicksand-latin-ext-700-normal.woff2"/>
+      <file href="assets/logo.png"/>
+      <file href="css/style.css"/>
+      <file href="index.html"/>
+      <file href="js/app.js"/>
+      <file href="js/i18n.js"/>
+      <file href="js/scorm.js"/>
+      <file href="media/poster_en.jpg"/>
+      <file href="media/poster_tr.jpg"/>
+      <file href="media/video_en.mp4"/>
+      <file href="media/video_tr.mp4"/>
+    </resource>
+  </resources>
+</manifest>

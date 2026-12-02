@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tek Bir Tık · DigiSapienHR</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="wrap"><div id="stage">
+
+  <header class="topbar off" id="topbar">
+    <div class="brand"><img src="assets/logo.png" alt=""><span id="tb-course"></span></div>
+    <div class="steps" id="steps"></div>
+    <button class="iconbtn" id="mute" type="button"><svg viewBox="0 0 24 24" id="muteic"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg></button>
+  </header>
+
+  <!-- 1 START -->
+  <section class="screen gingham on" id="s-start">
+    <div class="frame"></div>
+    <div class="logo"><img src="assets/logo.png" alt="DigiSapienHR"></div>
+    <div class="card">
+      <span class="pill" id="st-pill"></span>
+      <h1 id="st-title"></h1>
+      <div class="sub" id="st-sub"></div>
+      <div class="objectives" id="st-obj"></div>
+      <div class="langrow"><span id="st-lang"></span>
+        <div class="lang" role="group"><button type="button" data-lang="tr" aria-pressed="true">Türkçe</button><button type="button" data-lang="en" aria-pressed="false">English</button></div>
+      </div>
+      <button class="btn go pulse" id="st-go" type="button"><span></span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <div class="meta" id="st-meta"></div>
+      <div class="resume" id="st-resume" hidden><button type="button"></button></div>
+    </div>
+  </section>
+
+  <!-- 1b OVERVIEW -->
+  <section class="screen gingham" id="s-ov">
+    <div class="card">
+      <h2 id="ov-title"></h2>
+      <div class="ovgrid">
+        <div class="ovleft">
+          <div class="kicker" id="ov-whyK"></div><p class="why" id="ov-why"></p>
+          <div class="kicker" id="ov-objK"></div><div class="objlead" id="ov-objLead"></div>
+          <ol class="objs" id="ov-obj"></ol>
+        </div>
+        <div class="ovright">
+          <div class="kicker" id="ov-flowK"></div>
+          <div class="flow" id="ov-flow"></div>
+          <div class="total" id="ov-total"></div>
+          <div class="donebox"><div class="kicker" id="ov-doneK"></div><p id="ov-done"></p></div>
+          <div class="tips" id="ov-tips"></div>
+        </div>
+      </div>
+      <button class="btn pulse" id="ov-go" type="button"><span></span><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="currentColor" stroke="none"/></svg></button>
+    </div>
+  </section>
+
+  <!-- 2 VIDEO -->
+  <section class="screen gingham" id="s-video">
+    <div class="vbox">
+      <video id="vid" preload="metadata" playsinline controls controlslist="nodownload" disablepictureinpicture></video>
+      <button class="play" id="vplay" type="button"><div class="disc"><svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></div><div class="lbl"></div></button>
+    </div>
+    <div class="vfoot">
+      <div class="vtitle"><span id="v-title"></span><small id="v-sub"></small></div>
+      <div class="vprog"><i id="vprog"></i></div>
+      <div class="speed" id="vspeed" role="group"><span id="v-speedlbl"></span><button type="button" data-r="1" aria-pressed="true">1×</button><button type="button" data-r="1.25" aria-pressed="false">1.25×</button><button type="button" data-r="1.5" aria-pressed="false">1.5×</button><button type="button" data-r="2" aria-pressed="false">2×</button></div>
+      <button class="skip" id="v-skip" type="button" hidden></button>
+      <button class="btn" id="v-next" type="button" disabled><span></span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </div>
+  </section>
+
+  <!-- 3 BRIEF -->
+  <section class="screen gingham" id="s-brief">
+    <div class="card">
+      <div><span class="pill" id="b-pill"></span></div>
+      <h2 id="b-title"></h2>
+      <div class="story" id="b-story"></div>
+      <div class="howto">
+        <div class="how"><div class="demo"><div class="chip">Selin Aksoy ▾</div><div class="addr">selin.aksoy.office@<b style="color:#C8402A">gmail.com</b></div><svg class="cur" viewBox="0 0 16 22"><path d="M1 1v17l4-4 3 7 3-1-3-7h6z" fill="#fff" stroke="#000" stroke-width="1.3"/></svg></div><p id="b-h1"></p></div>
+        <div class="how"><div class="demo"><div class="lnk">Şifremi koru</div><div class="tip">digisapienhr-helpdesk.com</div><svg class="cur cur2" viewBox="0 0 16 22"><path d="M1 1v17l4-4 3 7 3-1-3-7h6z" fill="#fff" stroke="#000" stroke-width="1.3"/></svg></div><p id="b-h2"></p></div>
+        <div class="how"><div class="demo"><div class="bts"><span id="b-rep"></span><span id="b-safe" style="color:#2E6B3E"></span></div></div><p id="b-h3"></p></div>
+      </div>
+      <div class="foot">
+        <div class="timer-note"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span id="b-timer"></span></div>
+        <button class="btn pulse" id="b-go" type="button" style="margin-left:auto"><span></span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M1 20h22"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 SIMULATION -->
+  <section class="screen" id="s-sim">
+    <div id="rig" class="small">
+      <div class="base"></div>
+      <div class="lid" id="lid"><div class="cam"></div><div class="screenwrap" id="scr"><div class="off" id="scroff"></div><div class="os" id="os"></div></div></div>
+    </div>
+    <div class="lidhint" id="lidhint"></div>
+  </section>
+
+  <!-- 5 DEBRIEF -->
+  <section class="screen gingham" id="s-debrief">
+    <div class="card">
+      <div class="scorebox">
+        <div class="ring"><svg viewBox="0 0 220 220"><circle class="bg" cx="110" cy="110" r="92"/><circle class="fg" id="ringfg" cx="110" cy="110" r="92" stroke-dasharray="578" stroke-dashoffset="578"/></svg><div class="num" id="d-num">0<small>%</small></div></div>
+        <h2 id="d-head"></h2>
+        <p id="d-para"></p>
+        <div class="stats" id="d-stats"></div>
+        <div class="acts"><button class="btn ghost" id="d-retry" type="button"></button><button class="btn" id="d-finish" type="button"></button></div>
+      </div>
+      <div class="results" id="d-results"></div>
+    </div>
+  </section>
+
+  <!-- 6 CLOSE -->
+  <section class="screen gingham" id="s-close">
+    <div class="card">
+      <img class="logo" src="assets/logo.png" alt="">
+      <h2 id="c-title"></h2>
+      <div class="takeaways" id="c-take"></div>
+      <div class="reportpill" id="c-pill"></div>
+      <div class="done" id="c-done"></div>
+    </div>
+    <div class="confetti" id="confetti"></div>
+  </section>
+
+</div></div>
+<script src="js/scorm.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
