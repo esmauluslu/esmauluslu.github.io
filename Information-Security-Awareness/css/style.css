@@ -29,8 +29,8 @@ body{font-family:var(--body);color:var(--ink);background-color:#F4F8F2;
   background-size:44px 44px;-webkit-font-smoothing:antialiased}
 button{font:inherit;cursor:pointer;color:inherit}
 button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--leaf);outline-offset:3px}
-#wrap{position:fixed;inset:0;display:grid;place-items:center}
-#stage{position:relative;width:1280px;height:720px;overflow:hidden;overflow:clip;border-radius:22px;background:var(--cream);box-shadow:0 30px 80px rgba(30,60,40,.28);transform-origin:center center;flex:none}
+#wrap{position:fixed;inset:0;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;overflow:hidden;overflow:clip;border-radius:22px;background:var(--cream);box-shadow:0 30px 80px rgba(30,60,40,.28);transform-origin:center center;flex:none}
 
 /* ===== Course chrome ===== */
 .topbar{position:absolute;left:0;right:0;top:0;height:64px;display:flex;align-items:center;gap:16px;padding:0 24px;z-index:30;transition:opacity .4s,transform .4s}
@@ -533,3 +533,11 @@ h1,h2,h3{font-family:var(--head);margin:0;color:var(--sage-dd);text-wrap:balance
 
 .donecard .dbtn{grid-column:1/-1;justify-self:stretch;text-align:center}
 .os.hasdone .toasts{bottom:226px}
+
+/* phone in portrait: suggest rotating */
+#rotate{position:fixed;inset:0;z-index:9999;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;background:rgba(244,248,242,.97);font-family:var(--head);color:var(--sage-dd)}
+#rotate.show{display:flex}
+#rotate svg{width:72px;height:72px;stroke:var(--sage);fill:none;stroke-width:1.6;animation:rot 2.2s ease-in-out infinite}
+@keyframes rot{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
+#rotate b{font-size:20px}#rotate p{margin:0;font-family:var(--body);font-size:15px;color:var(--ink2);max-width:300px}
+#rotate button{border:0;background:none;color:var(--sage);font-weight:800;font-size:14px;text-decoration:underline}

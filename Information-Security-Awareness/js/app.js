@@ -28,7 +28,12 @@ const ICON={
 };
 
 /* ---------- stage scaling ---------- */
-function fit(){const s=Math.min(innerWidth/1280,innerHeight/720)*.98;$('#stage').style.transform=`scale(${Math.min(s,1.6)})`;}
+function fit(){const s=Math.min(innerWidth/1280,innerHeight/720)*.98;$('#stage').style.transform=`translate(-50%,-50%) scale(${Math.min(s,1.6)})`;
+  const r=$('#rotate'); if(r) r.classList.toggle('show', !rotDismissed && innerHeight>innerWidth && innerWidth<760);}
+let rotDismissed=false;
+document.body.insertAdjacentHTML('beforeend',`<div id="rotate"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><b data-tr="Telefonunu yatay çevir" data-en="Turn your phone sideways"></b><p data-tr="Bu eğitim yatay ekranda en iyi görünür. En iyi deneyim için bilgisayar önerilir." data-en="This course looks best in landscape. A computer is recommended for the best experience."></p><button type="button" data-tr="Yine de devam et" data-en="Continue anyway"></button></div>`);
+document.querySelector('#rotate button').addEventListener('click',()=>{rotDismissed=true;fit();});
+const TOUCH=matchMedia('(hover: none)').matches;
 addEventListener('resize',fit);fit();
 
 /* ---------- sound (synthesised, no files) ---------- */
@@ -89,7 +94,7 @@ function renderText(){ const t=S(); document.documentElement.lang=L; document.ti
   document.querySelector('#s-brief .demo .chip').textContent='Fisun ▾';
   document.querySelector('#s-brief .demo .addr').innerHTML='fisun.office@<b style="color:#C8402A">gmail.com</b>';
   document.querySelector('#s-brief .demo .lnk').textContent=L==='tr'?'Şifremi koru':'Keep my password';
-  $('#mute').title=t.mute; }
+  $('#mute').title=t.mute; document.querySelectorAll('#rotate [data-tr]').forEach(e=>e.textContent=e.dataset[L]); }
 
 /* ---------- start ---------- */
 $$('.lang button').forEach(b=>b.addEventListener('click',()=>{L=b.dataset.lang;persist();renderText();loadVideo();AU.click();}));
@@ -234,10 +239,10 @@ class Sim{
       <div class="bd">${m.body}</div></div>`;
     rd.querySelector('.sender').addEventListener('click',e=>{e.stopPropagation();this.senderCard(m,rd);});
     rd.querySelectorAll('[data-link]').forEach(a=>{
-      a.addEventListener('mouseenter',()=>this.linkTip(m,a,true)); a.addEventListener('mouseleave',()=>this.linkTip(m,a,false));
-      a.addEventListener('click',e=>{e.preventDefault();this.linkTip(m,a,false);this.browse(m,a);}); });
+      if(!TOUCH){ a.addEventListener('mouseenter',()=>this.linkTip(m,a,true)); a.addEventListener('mouseleave',()=>this.linkTip(m,a,false)); }
+      a.addEventListener('click',e=>{e.preventDefault(); e.stopPropagation(); if(TOUCH && !a.dataset.peek){ rd.querySelectorAll('[data-peek]').forEach(x=>delete x.dataset.peek); a.dataset.peek=1; this.linkTip(m,a,true); return; } delete a.dataset.peek; this.linkTip(m,a,false);this.browse(m,a);}); });
     rd.querySelectorAll('[data-att]').forEach(a=>a.addEventListener('click',()=>this.pdf(a)));
-    rd.addEventListener('click',()=>{const p=rd.querySelector('.card-pop');if(p)p.remove();}); }
+    rd.addEventListener('click',()=>{const p=rd.querySelector('.card-pop');if(p)p.remove(); if(TOUCH){ rd.querySelectorAll('[data-peek]').forEach(x=>delete x.dataset.peek); this.linkTip(m,null,false); }}); }
   domHTML(addr,dom,ok){ const i=addr.lastIndexOf(dom); return i<0?addr:`${addr.slice(0,i)}<b class="${ok?'ok':''}">${dom}</b>${addr.slice(i+dom.length)}`; }
   senderCard(m,rd){ const st=this.state[m.id]; st.sender=true; AU.click(); const btn=rd.querySelector('.sender'), ad=rd.querySelector('#addr'); btn.classList.add('open'); ad.classList.add('show');
     const old=rd.querySelector('.card-pop'); if(old){old.remove();btn.classList.remove('open');return;}
@@ -248,7 +253,7 @@ class Sim{
   linkTip(m,a,on){ const rd=this.win.querySelector('#reader'); const old=this.os.querySelector('.linktip'); if(old) old.remove(); const ms=this.win.querySelector('#mstatus');
     if(!on){ ms.innerHTML='&nbsp;'; return; }
     this.state[m.id].link=true; const u=m.link.url, html=this.domHTML(u,m.link.host,m.link.ok);
-    const r=this.rel(a); const tip=h(`<div class="linktip" style="left:${r.x}px;top:${r.y+r.h+8}px"><div class="u">${html}</div><div class="h">${this.t.mail.tipHint}</div></div>`);
+    const r=this.rel(a); const tip=h(`<div class="linktip" style="left:${r.x}px;top:${r.y+r.h+8}px"><div class="u">${html}</div><div class="h">${TOUCH?this.t.mail.tipTouch:this.t.mail.tipHint}</div></div>`);
     this.os.appendChild(tip); ms.innerHTML=html; }
 
   /* ----- decisions ----- */
